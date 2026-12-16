@@ -7777,14 +7777,14 @@ module.exports = __toCommonJS(client_exports);
 // package.json
 var package_default = {
   name: "qiaomu-cover-design-dsh",
-  version: "0.1.7",
+  version: "0.1.8",
   private: false,
   type: "module",
   description: "Qiaomu Cover Design for DeepSeek Harness",
   license: "MIT",
   engines: {
     node: ">=22",
-    dsh: "0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5"
+    dsh: "0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.2 || 0.3.0-rc.3"
   },
   exports: {
     ".": "./index.js",
@@ -7805,7 +7805,7 @@ var package_default = {
   scripts: {
     build: "node scripts/build.mjs",
     test: "node --import tsx --test tests/*.test.mjs tests/original/*.test.ts",
-    check: "npm test && npm run build && node scripts/check-package.mjs",
+    check: "npm test && npm run build && node scripts/check-package.mjs && node scripts/check-dsh-compat.mjs",
     prepack: "npm run build && node scripts/check-package.mjs"
   },
   devDependencies: {
@@ -7824,8 +7824,8 @@ var package_default = {
     "perfect-freehand": "1.2.3"
   },
   peerDependencies: {
-    "@deepseek-ai/cordis": "~4.0.5 || 4.1.0",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5"
+    "@deepseek-ai/cordis": "~4.0.5 || 4.1.0 || ~4.2.0",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.2 || 0.3.0-rc.3"
   },
   peerDependenciesMeta: {
     "@deepseek-ai/cordis": {
