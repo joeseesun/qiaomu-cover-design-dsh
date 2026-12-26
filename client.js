@@ -7777,14 +7777,14 @@ module.exports = __toCommonJS(client_exports);
 // package.json
 var package_default = {
   name: "qiaomu-cover-design-dsh",
-  version: "0.1.10",
+  version: "0.1.11",
   private: false,
   type: "module",
   description: "Qiaomu Cover Design for DeepSeek Harness",
   license: "MIT",
   engines: {
-    node: ">=22",
-    dsh: "0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4 || 0.3.0-rc.5"
+    node: "^24.22.3 || >=26.13.1",
+    dsh: "0.4.0-rc.1"
   },
   exports: {
     ".": "./index.js",
@@ -7824,8 +7824,8 @@ var package_default = {
     "perfect-freehand": "1.2.3"
   },
   peerDependencies: {
-    "@deepseek-ai/cordis": "~4.0.5 || 4.1.0 || ~4.2.0",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4 || 0.3.0-rc.5"
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1"
   },
   peerDependenciesMeta: {
     "@deepseek-ai/cordis": {
@@ -60574,7 +60574,7 @@ function apply3(ctx) {
   });
   ctx.remote.$mount({ package: NAME, descriptors }).then(() => {
     if (disposed) return;
-    ctx.inject(["remote." + SERVICE], (ready) => {
+    ctx.inject(["remote:" + SERVICE], (ready) => {
       api = remoteApi(ready.remote[SERVICE], methods);
       error = "";
       notify();
